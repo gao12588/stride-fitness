@@ -1,80 +1,10 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#121d18" />
-    <title>Stride — 健身与饮食打卡</title>
-    <meta name="description" content="一个轻盈、私密、可部署到 GitHub Pages 的健身与饮食打卡工具。" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="texture"></div>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Stride 首页"><span class="brand-mark">S</span>stride</a>
-      <nav aria-label="主导航">
-        <a class="active" href="#today">今日</a><a href="#nutrition">饮食</a><a href="#training">训练</a><a href="#progress">进度</a>
-      </nav>
-      <button class="avatar" type="button" aria-label="账户设置">XG</button>
-    </header>
-
-    <main id="top">
-      <section class="hero" id="today">
-        <div>
-          <p class="eyebrow" id="todayLabel">TODAY · 10.21</p>
-          <h1>把照顾自己，<em>变成日常。</em></h1>
-          <p class="hero-copy">不追求完美的一天。完成一点训练、吃好一顿饭，身体会慢慢记住这份认真。</p>
-        </div>
-        <div class="streak-card">
-          <div class="streak-top"><span>本周连续打卡</span><span class="spark">✦</span></div>
-          <strong id="streakCount">03</strong><span class="streak-unit">天</span>
-          <div class="week-dots" id="weekDots" aria-label="本周打卡状态"></div>
-        </div>
-      </section>
-
-      <section class="dashboard-grid" aria-label="今日概览">
-        <article class="calorie-card" id="nutrition">
-          <div class="card-heading"><div><p class="kicker">NUTRITION</p><h2>今日能量</h2></div><button class="ghost-btn" id="openMeal" type="button">记录餐食 <span>+</span></button></div>
-          <div class="calorie-main">
-            <div class="ring" id="calorieRing"><div><strong id="calorieValue">0</strong><span>/ <b id="calorieGoal">2000</b> kcal</span></div></div>
-            <div class="calorie-info"><p>还可摄入</p><strong id="calorieRemaining">2000</strong><span>千卡</span><small id="calorieNote">从第一餐开始记录</small></div>
-          </div>
-          <div class="macro-grid">
-            <div><div class="macro-label"><span>蛋白质</span><b id="proteinText">0 / 120g</b></div><i><em id="proteinBar"></em></i></div>
-            <div><div class="macro-label"><span>碳水</span><b id="carbText">0 / 220g</b></div><i><em id="carbBar"></em></i></div>
-            <div><div class="macro-label"><span>脂肪</span><b id="fatText">0 / 60g</b></div><i><em id="fatBar"></em></i></div>
-          </div>
-        </article>
-
-        <article class="movement-card" id="training">
-          <div class="card-heading"><div><p class="kicker">MOVEMENT</p><h2>动起来</h2></div><button class="icon-btn" id="openWorkout" type="button" aria-label="添加训练">+</button></div>
-          <div class="movement-graphic"><div class="sun"></div><svg viewBox="0 0 330 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 68 C34 64,43 48,67 54 S100 83,125 64 S153 8,180 30 S206 70,232 58 S267 26,289 38 S314 59,330 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-          <div class="movement-stats"><div><strong id="workoutMinutes">0</strong><span>训练分钟</span></div><div><strong id="exerciseCount">0</strong><span>完成项目</span></div><div><strong id="waterCount">0</strong><span>饮水杯数</span></div></div>
-          <button class="primary-btn full" id="quickWorkout" type="button">开始 20 分钟训练 <span>→</span></button>
-        </article>
-      </section>
-
-      <section class="content-grid">
-        <article class="log-card">
-          <div class="card-heading"><div><p class="kicker">TODAY'S LOG</p><h2>今日记录</h2></div><button class="ghost-btn" id="waterBtn" type="button">+ 一杯水</button></div>
-          <ul class="timeline" id="timeline"><li class="empty-state">今天还没有记录。给自己一个小小的开始吧。</li></ul>
-        </article>
-        <article class="checkin-card" id="progress">
-          <div class="card-heading"><div><p class="kicker">RHYTHM</p><h2>十月打卡</h2></div><span class="month-total" id="monthTotal">0 days</span></div>
-          <div class="calendar-head"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
-          <div class="calendar" id="calendar" aria-label="打卡日历"></div>
-          <p class="checkin-tip">点击日期可补记或取消打卡</p>
-        </article>
-      </section>
-    </main>
-
-    <footer><span>STRIDE / YOUR QUIET ROUTINE</span><button id="exportBtn" type="button">导出我的记录</button><button id="resetBtn" type="button">清空数据</button></footer>
-
-    <dialog id="mealDialog" class="entry-dialog"><form method="dialog" id="mealForm"><div class="dialog-heading"><div><p class="kicker">NUTRITION LOG</p><h2>记录一餐</h2></div><button class="close-btn" value="cancel" aria-label="关闭">×</button></div><label>餐食名称<input required name="name" placeholder="例如：鸡胸肉藜麦沙拉" /></label><div class="form-grid"><label>热量 kcal<input required min="0" name="calories" type="number" placeholder="420" /></label><label>蛋白质 g<input min="0" name="protein" type="number" placeholder="32" /></label><label>碳水 g<input min="0" name="carbs" type="number" placeholder="45" /></label><label>脂肪 g<input min="0" name="fat" type="number" placeholder="14" /></label></div><button class="primary-btn full" value="default">保存餐食</button></form></dialog>
-    <dialog id="workoutDialog" class="entry-dialog"><form method="dialog" id="workoutForm"><div class="dialog-heading"><div><p class="kicker">MOVEMENT LOG</p><h2>完成训练</h2></div><button class="close-btn" value="cancel" aria-label="关闭">×</button></div><label>训练项目<input required name="name" placeholder="例如：力量训练 · 上肢" /></label><label>训练时长（分钟）<input required min="1" name="minutes" type="number" placeholder="45" /></label><button class="primary-btn full" value="default">保存训练</button></form></dialog>
-    <script src="app.js"></script>
-  </body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3ed"><title>练成计划 · 平稳、克制、持续</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><main><header><div class="brand"><b>练</b><span>练成计划<small>BUILD, QUIETLY</small></span></div><button data-tab="me" class="avatar">我</button></header>
+<section id="home" class="page active"><p class="eyebrow" id="date"></p><h1 id="quote"></h1><div class="stats"><div><strong id="streak">0</strong><small>连续训练天</small></div><div><strong id="weekCount">0/4</strong><small>本周完成</small></div><div><strong id="monthCount">0</strong><small>本月训练</small></div></div><article class="today"><div><span class="eyebrow" id="todayTag"></span><button id="skipOpen">今天不练</button></div><p id="planDay"></p><h2 id="todayTitle"></h2><small id="todayDesc"></small><div id="chips"></div><button class="action" id="finishToday">完成今天的训练 <i>→</i></button></article><div class="section-title"><div><p class="eyebrow">THIS WEEK</p><h2>这一周的节奏</h2></div><b id="weekPct">0%</b></div><div id="progress"></div><aside id="gentle"><b>✦</b><span>不需要用力过猛。每次出现，都在让长期主义变得可信。</span></aside></section>
+<section id="training" class="page"><div class="intro"><p class="eyebrow">WEEKLY PLAN</p><h1>稳稳地练</h1><p>适合宿舍哑铃与自重训练的基础计划。</p></div><div id="plans"></div><button class="outline" id="custom">＋ 添加自定义动作</button></section>
+<section id="checkin" class="page"><div class="intro"><p class="eyebrow">CHECK-IN</p><h1>留下痕迹</h1><p>不是为了审视自己，而是为了看见你走了多远。</p></div><article class="card"><div class="month"><button id="prev">‹</button><h2 id="month"></h2><button id="next">›</button></div><div class="weeks">一 二 三 四 五 六 日</div><div class="calendar" id="calendar"></div><small class="legend">● 已完成训练　 <span>点击日期查看记录</span></small></article><div class="tools"><button id="feel">◎ <span>身体感受<small>睡眠、心情与状态</small></span>›</button><label>▧ <span>今日照片<small>只保存在这台设备</small></span>›<input id="photo" type="file" accept="image/*"></label><button id="measure">↗ <span>围度记录<small>关注能力，不执着数字</small></span>›</button></div><div id="photoView"></div></section>
+<section id="growth" class="page"><div class="intro"><p class="eyebrow">GROWTH, NOT PRESSURE</p><h1>身体在回答</h1><p>不以每天的体重评判自己，用能力和完成率看变化。</p></div><div class="numbers"><article><small>本月训练次数</small><strong id="gm">0</strong><span>次</span></article><article><small>训练完成率</small><strong id="rate">0</strong><span>%</span></article></div><article class="card chart"><div class="section-title"><div><p class="eyebrow">CAPACITY</p><h2>能力趋势</h2></div><select id="metric"><option>平板支撑</option><option>俯卧撑</option><option>跑步配速</option></select></div><svg viewBox="0 0 330 120"><path d="M8 100H322M8 65H322M8 30H322"/><path class="line" d="M8 96C40 91 63 100 88 82S134 68 159 75S198 50 225 59S275 31 322 19"/><circle cx="322" cy="19" r="5"/></svg><div class="axis"><span>第1周</span><span>第2周</span><span>第3周</span><span>本周</span></div><p id="caption">平板支撑：从 30 秒开始，慢一点也没有关系。</p></article><article class="card frequency"><p class="eyebrow">TRAINING FREQUENCY</p><h2>本月身体部位</h2><div id="freq"></div></article><article class="card review"><p class="eyebrow">MONTHLY REVIEW</p><h2>这个月，想对自己说</h2><textarea id="review" placeholder="最稳定的习惯、要调整的地方、下月的小目标……"></textarea><button id="saveReview">保存复盘</button></article></section>
+<section id="me" class="page"><div class="intro"><p class="eyebrow">MY FOUNDATION</p><h1>我的基础</h1><p>把目标写得清楚，把行动留得轻盈。</p></div><form id="profile"><label>我的承诺句<input name="promise"></label><label>当前目标<textarea name="goal"></textarea></label><div class="twocol"><label>体重（kg）<input name="weight" type="number" placeholder="选填"></label><label>每周训练天数<input name="days" type="number" min="1" max="7"></label></div><label>训练基础<select name="level"><option>刚开始建立习惯</option><option>有一点训练基础</option><option>规律训练中</option></select></label><fieldset><legend>可用器械</legend><label><input type="checkbox" name="gear" value="自重"> 自重</label><label><input type="checkbox" name="gear" value="4–8kg 哑铃"> 4–8kg 哑铃</label></fieldset><label>温和提醒时间<input name="remind" type="time"></label><button class="action">保存我的设置 <i>→</i></button></form><button class="reset" id="reset">清除本机记录</button></section></main>
+<nav><button data-tab="home" class="active">⌂<small>首页</small></button><button data-tab="training">⌁<small>训练</small></button><button data-tab="checkin">◫<small>打卡</small></button><button data-tab="growth">⌇<small>成长</small></button><button data-tab="me">◎<small>我的</small></button></nav>
+<dialog id="skipDialog"><form method="dialog"><button class="close" value="cancel">×</button><p class="eyebrow">TAKE A PAUSE</p><h2>今天先照顾好自己</h2><p>暂停也可以是计划的一部分。想把今天标记为什么？</p><div class="reasons"><button value="疲劳">疲劳</button><button value="受伤">受伤</button><button value="学习繁忙">学习繁忙</button><button value="主动休息">主动休息</button></div></form></dialog>
+<dialog id="workDialog"><form method="dialog" id="workout"><button class="close" value="cancel">×</button><p class="eyebrow">TRAINING LOG</p><h2 id="workTitle">完成训练</h2><div id="rows"></div><label>主观难度<input name="difficulty" type="range" min="1" max="10" value="6"></label><label>备注<textarea name="note" placeholder="今天的身体感受，或下一次想调整的地方……"></textarea></label><button class="action">保存训练记录 <i>→</i></button></form></dialog>
+<dialog id="feelDialog"><form method="dialog" id="feelForm"><button class="close" value="cancel">×</button><p class="eyebrow">DAILY NOTE</p><h2>今天的身体感受</h2><label>睡眠<select name="sleep"><option>很好</option><option>还可以</option><option>需要休息</option></select></label><label>心情<select name="mood"><option>平静</option><option>有能量</option><option>有点累</option></select></label><label>想记下的话<textarea name="body"></textarea></label><button class="action">保存今日感受 <i>→</i></button></form></dialog><div id="toast"></div><script src="app.js"></script></body></html>
