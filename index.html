@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121d18" />
+    <title>Stride — 健身与饮食打卡</title>
+    <meta name="description" content="一个轻盈、私密、可部署到 GitHub Pages 的健身与饮食打卡工具。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="texture"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Stride 首页"><span class="brand-mark">S</span>stride</a>
+      <nav aria-label="主导航">
+        <a class="active" href="#today">今日</a><a href="#nutrition">饮食</a><a href="#training">训练</a><a href="#progress">进度</a>
+      </nav>
+      <button class="avatar" type="button" aria-label="账户设置">XG</button>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="today">
+        <div>
+          <p class="eyebrow" id="todayLabel">TODAY · 10.21</p>
+          <h1>把照顾自己，<em>变成日常。</em></h1>
+          <p class="hero-copy">不追求完美的一天。完成一点训练、吃好一顿饭，身体会慢慢记住这份认真。</p>
+        </div>
+        <div class="streak-card">
+          <div class="streak-top"><span>本周连续打卡</span><span class="spark">✦</span></div>
+          <strong id="streakCount">03</strong><span class="streak-unit">天</span>
+          <div class="week-dots" id="weekDots" aria-label="本周打卡状态"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="今日概览">
+        <article class="calorie-card" id="nutrition">
+          <div class="card-heading"><div><p class="kicker">NUTRITION</p><h2>今日能量</h2></div><button class="ghost-btn" id="openMeal" type="button">记录餐食 <span>+</span></button></div>
+          <div class="calorie-main">
+            <div class="ring" id="calorieRing"><div><strong id="calorieValue">0</strong><span>/ <b id="calorieGoal">2000</b> kcal</span></div></div>
+            <div class="calorie-info"><p>还可摄入</p><strong id="calorieRemaining">2000</strong><span>千卡</span><small id="calorieNote">从第一餐开始记录</small></div>
+          </div>
+          <div class="macro-grid">
+            <div><div class="macro-label"><span>蛋白质</span><b id="proteinText">0 / 120g</b></div><i><em id="proteinBar"></em></i></div>
+            <div><div class="macro-label"><span>碳水</span><b id="carbText">0 / 220g</b></div><i><em id="carbBar"></em></i></div>
+            <div><div class="macro-label"><span>脂肪</span><b id="fatText">0 / 60g</b></div><i><em id="fatBar"></em></i></div>
+          </div>
+        </article>
+
+        <article class="movement-card" id="training">
+          <div class="card-heading"><div><p class="kicker">MOVEMENT</p><h2>动起来</h2></div><button class="icon-btn" id="openWorkout" type="button" aria-label="添加训练">+</button></div>
+          <div class="movement-graphic"><div class="sun"></div><svg viewBox="0 0 330 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 68 C34 64,43 48,67 54 S100 83,125 64 S153 8,180 30 S206 70,232 58 S267 26,289 38 S314 59,330 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          <div class="movement-stats"><div><strong id="workoutMinutes">0</strong><span>训练分钟</span></div><div><strong id="exerciseCount">0</strong><span>完成项目</span></div><div><strong id="waterCount">0</strong><span>饮水杯数</span></div></div>
+          <button class="primary-btn full" id="quickWorkout" type="button">开始 20 分钟训练 <span>→</span></button>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="log-card">
+          <div class="card-heading"><div><p class="kicker">TODAY'S LOG</p><h2>今日记录</h2></div><button class="ghost-btn" id="waterBtn" type="button">+ 一杯水</button></div>
+          <ul class="timeline" id="timeline"><li class="empty-state">今天还没有记录。给自己一个小小的开始吧。</li></ul>
+        </article>
+        <article class="checkin-card" id="progress">
+          <div class="card-heading"><div><p class="kicker">RHYTHM</p><h2>十月打卡</h2></div><span class="month-total" id="monthTotal">0 days</span></div>
+          <div class="calendar-head"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div class="calendar" id="calendar" aria-label="打卡日历"></div>
+          <p class="checkin-tip">点击日期可补记或取消打卡</p>
+        </article>
+      </section>
+    </main>
+
+    <footer><span>STRIDE / YOUR QUIET ROUTINE</span><button id="exportBtn" type="button">导出我的记录</button><button id="resetBtn" type="button">清空数据</button></footer>
+
+    <dialog id="mealDialog" class="entry-dialog"><form method="dialog" id="mealForm"><div class="dialog-heading"><div><p class="kicker">NUTRITION LOG</p><h2>记录一餐</h2></div><button class="close-btn" value="cancel" aria-label="关闭">×</button></div><label>餐食名称<input required name="name" placeholder="例如：鸡胸肉藜麦沙拉" /></label><div class="form-grid"><label>热量 kcal<input required min="0" name="calories" type="number" placeholder="420" /></label><label>蛋白质 g<input min="0" name="protein" type="number" placeholder="32" /></label><label>碳水 g<input min="0" name="carbs" type="number" placeholder="45" /></label><label>脂肪 g<input min="0" name="fat" type="number" placeholder="14" /></label></div><button class="primary-btn full" value="default">保存餐食</button></form></dialog>
+    <dialog id="workoutDialog" class="entry-dialog"><form method="dialog" id="workoutForm"><div class="dialog-heading"><div><p class="kicker">MOVEMENT LOG</p><h2>完成训练</h2></div><button class="close-btn" value="cancel" aria-label="关闭">×</button></div><label>训练项目<input required name="name" placeholder="例如：力量训练 · 上肢" /></label><label>训练时长（分钟）<input required min="1" name="minutes" type="number" placeholder="45" /></label><button class="primary-btn full" value="default">保存训练</button></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
